@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lloyd Somer | Official Site</title>
+    <title>Lloyd Somer | Official Artist Site</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
+            --bg-color: #f7df77;
             --card-bg: rgba(255, 255, 255, 0.45);
-            --card-hover: rgba(255, 255, 255, 0.7);
-            --text-main: #2b1e0f;
-            --text-muted: #5e482d;
-            --border: rgba(255, 255, 255, 0.5);
-            --shadow: rgba(80, 50, 10, 0.08);
+            --btn-bg: rgba(255, 255, 255, 0.55);
+            --btn-hover: rgba(255, 255, 255, 0.75);
+            --text-main: #242116;
+            --text-muted: #5e5842;
+            --border-card: rgba(255, 255, 255, 0.6);
+            --border-btn: rgba(255, 255, 255, 0.7);
         }
 
         * {
@@ -24,11 +26,11 @@
         }
 
         body {
-            background-image: url('bg.png');
-            background-size: cover;
-            background-position: center;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(255, 248, 190, 0.8) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(245, 205, 75, 0.8) 0px, transparent 50%);
             background-attachment: fixed;
-            background-repeat: no-repeat;
             color: var(--text-main);
             font-family: 'Montserrat', sans-serif;
             font-weight: 300;
@@ -37,11 +39,11 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 50px 20px;
+            padding: 60px 20px 40px;
         }
 
         .container {
-            max-width: 540px;
+            max-width: 580px;
             width: 100%;
             display: flex;
             flex-direction: column;
@@ -49,69 +51,76 @@
             text-align: center;
         }
 
-        .profile-img {
-            width: 135px;
-            height: 135px;
+        .profile-container {
+            width: 130px;
+            height: 130px;
             border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            margin-bottom: 24px;
+            box-shadow: 0 10px 25px rgba(165, 135, 30, 0.18);
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            border: 3px solid rgba(255, 255, 255, 0.8);
-            margin-bottom: 20px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            display: block;
         }
 
         h1 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 2.9rem;
+            font-size: 2.8rem;
             font-weight: 600;
             letter-spacing: 3px;
             text-transform: uppercase;
             color: var(--text-main);
-            margin-bottom: 2px;
-            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+            margin-bottom: 6px;
         }
 
         .tagline {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
-            letter-spacing: 4px;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
-            font-weight: 500;
-            margin-bottom: 26px;
+            margin-bottom: 28px;
+            font-weight: 400;
         }
 
         .bio-card {
             background: var(--card-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-card);
             border-radius: 16px;
-            padding: 22px 26px;
-            margin-bottom: 34px;
+            padding: 24px 28px;
+            margin-bottom: 35px;
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             font-style: italic;
             color: var(--text-main);
-            box-shadow: 0 8px 24px var(--shadow);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
         }
 
-        .section-label {
-            font-size: 0.72rem;
-            letter-spacing: 3px;
+        .section-title {
+            font-size: 0.75rem;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
             color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 12px;
-            width: 100%;
-            text-align: left;
-            padding-left: 6px;
+            margin-bottom: 16px;
+            font-weight: 500;
         }
 
-        .links-group {
+        .links-grid {
             width: 100%;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            margin-bottom: 28px;
+            margin-bottom: 40px;
         }
 
         .link-btn {
@@ -120,53 +129,48 @@
             justify-content: space-between;
             width: 100%;
             padding: 16px 24px;
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
+            background: var(--btn-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-btn);
             border-radius: 12px;
             color: var(--text-main);
             text-decoration: none;
             font-size: 0.82rem;
-            font-weight: 500;
             letter-spacing: 2px;
             text-transform: uppercase;
-            box-shadow: 0 4px 15px var(--shadow);
+            font-weight: 500;
             transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
         }
 
         .link-btn:hover {
-            background: var(--card-hover);
-            border-color: rgba(255, 255, 255, 0.9);
+            background: var(--btn-hover);
             transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(80, 50, 10, 0.12);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
         }
 
-        .link-btn span.arrow {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            transition: transform 0.25s ease;
-        }
-
-        .link-btn:hover span.arrow {
-            transform: translateX(4px);
-            color: var(--text-main);
+        .arrow {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.7;
         }
 
         footer {
-            margin-top: 20px;
-            font-size: 0.72rem;
+            margin-top: auto;
+            font-size: 0.75rem;
             color: var(--text-muted);
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            font-weight: 500;
+            letter-spacing: 1px;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <img src="profile.jpg" alt="Lloyd Somer" class="profile-img">
+        <!-- Contenedor circular con referencia directa a profile.jpg -->
+        <div class="profile-container">
+            <img src="profile.jpg" alt="Lloyd Somer" class="profile-img">
+        </div>
         
         <h1>Lloyd Somer</h1>
         <p class="tagline">Official Artist Site</p>
@@ -175,50 +179,30 @@
             "Born in the shadows of fiction and reality, Lloyd moves forward with lyrics that expose every part of being and feelings."
         </div>
 
-        <p class="section-label">Música & Streaming</p>
-        <div class="links-group">
-            <a href="https://open.spotify.com/intl-es/artist/292A1IEX4Ls74tMkUMDoBr?si=RY_RiN6PRGyB_IDN_MxaSw" target="_blank" class="link-btn">
+        <p class="section-title">Música & Streaming</p>
+        <div class="links-grid">
+            <a href="https://open.spotify.com" target="_blank" class="link-btn">
                 <span>Spotify</span>
                 <span class="arrow">&rarr;</span>
             </a>
-            <a href="https://music.apple.com/mx/artist/lloyd-somer/6794482035" target="_blank" class="link-btn">
+            <a href="https://music.apple.com" target="_blank" class="link-btn">
                 <span>Apple Music</span>
                 <span class="arrow">&rarr;</span>
             </a>
-            <a href="https://music.amazon.com.mx/artists/B0HBLVHMKG/lloyd-somer?marketplaceId=A1AM78C64UM0Y8&musicTerritory=MX&ref=dm_sh_Y5IPx5cEiEGdMcgJ6TadTXbmR" target="_blank" class="link-btn">
+            <a href="https://music.amazon.com" target="_blank" class="link-btn">
                 <span>Amazon Music</span>
                 <span class="arrow">&rarr;</span>
             </a>
-            <a href="https://tidal.com/artist/83371662" target="_blank" class="link-btn">
-                <span>TIDAL</span>
-                <span class="arrow">&rarr;</span>
-            </a>
-            <a href="https://link.deezer.com/s/3484DVpFQqj8CUrwb0lSQ" target="_blank" class="link-btn">
-                <span>Deezer</span>
+            <a href="https://tidal.com" target="_blank" class="link-btn">
+                <span>Tidal</span>
                 <span class="arrow">&rarr;</span>
             </a>
             <a href="https://audiomack.com/lloyd-somer" target="_blank" class="link-btn">
                 <span>Audiomack</span>
                 <span class="arrow">&rarr;</span>
             </a>
-            <a href="https://www.youtube.com/@LloydSomer" target="_blank" class="link-btn">
-                <span>YouTube</span>
-                <span class="arrow">&rarr;</span>
-            </a>
-        </div>
-
-        <p class="section-label">Redes Sociales</p>
-        <div class="links-group">
-            <a href="https://www.instagram.com/lloydsomermusic/" target="_blank" class="link-btn">
+            <a href="https://instagram.com" target="_blank" class="link-btn">
                 <span>Instagram</span>
-                <span class="arrow">&rarr;</span>
-            </a>
-            <a href="https://x.com/lloydsomer" target="_blank" class="link-btn">
-                <span>X / Twitter</span>
-                <span class="arrow">&rarr;</span>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61591391183036" target="_blank" class="link-btn">
-                <span>Facebook</span>
                 <span class="arrow">&rarr;</span>
             </a>
         </div>
